@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Tracking Form</title>
+<link href="https://unpkg.com/lucide-static@latest/icons.css" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+    margin: 0;
+    padding: 40px;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    gap: 40px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    align-items: flex-start;
+  }
+
+  /* --- Left Progress Sidebar --- */
+  .progress-container {
+    width: 220px;
+    position: relative;
+  }
+
+  .progress-line {
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 20px;
+    width: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    z-index: 0;
+  }
+
+  .progress-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 40px 0;
+    z-index: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .step-icon {
+    width: 40px;
+    height: 40px;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 18px;
+    transition: all 0.3s ease;
+  }
+
+  .progress-step.active .step-icon {
+    border-color: #3b82f6;
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    transform: scale(1.2);
+  }
+
+  .step-label {
+    margin-left: 15px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #475569;
+    transition: 0.3s;
+  }
+
+  .progress-step.active .step-label {
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+
+  /* --- Form Section --- */
+  .form-content {
+    flex: 1;
+  }
+
+  .form-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .form-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: #1e3a8a;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    color: #334155;
+  }
+
+  label span {
+    color: #ef4444;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    margin-top: 5px;
+    transition: all 0.2s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+
+  .btn-container {
+    text-align: right;
+    margin-top: 25px;
+  }
+
+  button {
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    border: none;
+    padding: 10px 25px;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Progress Sidebar -->
+  <div class="progress-container">
+    <div class="progress-line"></div>
+
+    <div class="progress-step active" data-step="0">
+      <div class="step-icon">👤</div>
+      <div class="step-label">Basic Info</div>
+    </div>
+
+    <div class="progress-step" data-step="1">
+      <div class="step-icon">📞</div>
+      <div class="step-label">Contact Details</div>
+    </div>
+
+    <div class="progress-step" data-step="2">
+      <div class="step-icon">🌍</div>
+      <div class="step-label">Nationality / PR</div>
+    </div>
+
+    <div class="progress-step" data-step="3">
+      <div class="step-icon">🏠</div>
+      <div class="step-label">Address</div>
+    </div>
+
+    <div class="progress-step" data-step="4">
+      <div class="step-icon">🛂</div>
+      <div class="step-label">Passport</div>
+    </div>
+
+    <div class="progress-step" data-step="5">
+      <div class="step-icon">💼</div>
+      <div class="step-label">Employment</div>
+    </div>
+  </div>
+
+  <!-- Form Content -->
+  <div class="form-content">
+    <!-- Basic Info -->
+    <div class="form-section active">
+      <h2>Basic Information</h2>
+      <label>First Name <span>*</span></label>
+      <input type="text" required>
+      <label>Last Name <span>*</span></label>
+      <input type="text" required>
+      <label>Date of Birth <span>*</span></label>
+      <input type="date" required>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="form-section">
+      <h2>Contact Details</h2>
+      <label>Email Address <span>*</span></label>
+      <input type="email" required>
+      <label>Mobile Number <span>*</span></label>
+      <input type="text" required>
+    </div>
+
+    <!-- Nationality -->
+    <div class="form-section">
+      <h2>Nationality / PR Status</h2>
+      <label>Nationality <span>*</span></label>
+      <input type="text" required>
+      <label>PR Status</label>
+      <select>
+        <option>Citizen</option>
+        <option>Permanent Resident</option>
+        <option>Work Permit</option>
+      </select>
+    </div>
+
+    <!-- Address -->
+    <div class="form-section">
+      <h2>Address Details</h2>
+      <label>Address Line 1 <span>*</span></label>
+      <input type="text" required>
+      <label>City <span>*</span></label>
+      <input type="text" required>
+      <label>Postal Code <span>*</span></label>
+      <input type="text" required>
+    </div>
+
+    <!-- Passport -->
+    <div class="form-section">
+      <h2>Passport Details</h2>
+      <label>Passport Number <span>*</span></label>
+      <input type="text" required>
+      <label>Issued Country <span>*</span></label>
+      <input type="text" required>
+      <label>Expiry Date <span>*</span></label>
+      <input type="date" required>
+    </div>
+
+    <!-- Employment -->
+    <div class="form-section">
+      <h2>Employment Details</h2>
+      <label>Company Name <span>*</span></label>
+      <input type="text" required>
+      <label>Job Title <span>*</span></label>
+      <input type="text" required>
+      <label>Years of Experience <span>*</span></label>
+      <input type="number" required>
+    </div>
+
+    <div class="btn-container">
+      <button id="nextBtn">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const steps = document.querySelectorAll('.progress-step');
+  const sections = document.querySelectorAll('.form-section');
+  const nextBtn = document.getElementById('nextBtn');
+  let currentStep = 0;
+
+  function updateForm() {
+    sections.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+    steps.forEach((s, i) => s.classList.toggle('active', i <= currentStep));
+    nextBtn.textContent = currentStep === steps.length - 1 ? "Submit" : "Next";
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (currentStep < steps.length - 1) currentStep++;
+    else alert("✅ Form submitted successfully!");
+    updateForm();
+  });
+
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      currentStep = parseInt(step.dataset.step);
+      updateForm();
+    });
+  });
+</script>
+
+</body>
+</html>
